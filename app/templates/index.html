@@ -3,7 +3,6 @@
 {% block content %}
 
     {% if not is_search %}
-        <!-- GIAO DIỆN TRANG CHỦ (Khi chưa tìm kiếm) -->
         <div class="hero">
             <h2>Khám phá điện ảnh cùng MovieMatch</h2>
             <p>Hệ thống gợi ý phim thông minh dựa trên AI Collaborative Filtering.</p>
@@ -12,30 +11,40 @@
         <h3 style="color: var(--text-primary); margin-bottom: 20px; font-size: 24px;">🔥 Phim Nổi Bật Nhất</h3>
         <div class="movie-grid">
             {% for movie in movies %}
-                <a href="/movie/{{ movie.movie_id }}" class="movie-card">
-                    <h3>{{ movie.title }}</h3>
-                    <p class="genres">{{ movie.genres }}</p>
-                    <div class="rating-info">
-                        <span>⭐ {{ "%.1f"|format(movie.average_rating) }}</span>
-                        <span>({{ movie.rating_count }} lượt)</span>
-                    </div>
-                </a>
-            {% endfor %}
-        </div>
-    {% else %}
-        <!-- GIAO DIỆN KẾT QUẢ TÌM KIẾM -->
-        <h2 style="margin-bottom: 20px;">Kết quả cho: "{{ q }}"</h2>
-        {% if movies %}
-            <div class="movie-grid">
-                {% for movie in movies %}
-                    <a href="/movie/{{ movie.movie_id }}" class="movie-card">
+                <div class="movie-card">
+                    <div class="movie-card-content">
                         <h3>{{ movie.title }}</h3>
                         <p class="genres">{{ movie.genres }}</p>
                         <div class="rating-info">
                             <span>⭐ {{ "%.1f"|format(movie.average_rating) }}</span>
                             <span>({{ movie.rating_count }} lượt)</span>
                         </div>
-                    </a>
+                    </div>
+                    <!-- Nút này chỉ hiện khi hover -->
+                    <div class="movie-card-overlay">
+                        <a href="/movie/{{ movie.movie_id }}" class="btn-view">Xem gợi ý 🍿</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h2 style="margin-bottom: 20px;">Kết quả cho: "{{ q }}"</h2>
+        {% if movies %}
+            <div class="movie-grid">
+                {% for movie in movies %}
+                    <div class="movie-card">
+                        <div class="movie-card-content">
+                            <h3>{{ movie.title }}</h3>
+                            <p class="genres">{{ movie.genres }}</p>
+                            <div class="rating-info">
+                                <span>⭐ {{ "%.1f"|format(movie.average_rating) }}</span>
+                                <span>({{ movie.rating_count }} lượt)</span>
+                            </div>
+                        </div>
+                        <div class="movie-card-overlay">
+                            <a href="/movie/{{ movie.movie_id }}" class="btn-view">Xem gợi ý 🍿</a>
+                        </div>
+                    </div>
                 {% endfor %}
             </div>
         {% else %}
