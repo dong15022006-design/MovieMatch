@@ -1,15 +1,30 @@
 {% extends "base.html" %}
-
 {% block title %}Trang chủ - MovieMatch{% endblock %}
-
 {% block content %}
-    {% if not q %}
+
+    {% if not is_search %}
+        <!-- GIAO DIỆN TRANG CHỦ (Khi chưa tìm kiếm) -->
         <div class="hero">
-            <h2>Chào mừng đến với MovieMatch</h2>
-            <p>Hãy nhập tên phim ở thanh tìm kiếm phía trên để nhận gợi ý.</p>
+            <h2>Khám phá điện ảnh cùng MovieMatch</h2>
+            <p>Hệ thống gợi ý phim thông minh dựa trên AI Collaborative Filtering.</p>
+        </div>
+        
+        <h3 style="color: var(--text-primary); margin-bottom: 20px; font-size: 24px;">🔥 Phim Nổi Bật Nhất</h3>
+        <div class="movie-grid">
+            {% for movie in movies %}
+                <a href="/movie/{{ movie.movie_id }}" class="movie-card">
+                    <h3>{{ movie.title }}</h3>
+                    <p class="genres">{{ movie.genres }}</p>
+                    <div class="rating-info">
+                        <span>⭐ {{ "%.1f"|format(movie.average_rating) }}</span>
+                        <span>({{ movie.rating_count }} lượt)</span>
+                    </div>
+                </a>
+            {% endfor %}
         </div>
     {% else %}
-        <h2>Kết quả tìm kiếm cho: "{{ q }}"</h2>
+        <!-- GIAO DIỆN KẾT QUẢ TÌM KIẾM -->
+        <h2 style="margin-bottom: 20px;">Kết quả cho: "{{ q }}"</h2>
         {% if movies %}
             <div class="movie-grid">
                 {% for movie in movies %}
@@ -24,7 +39,8 @@
                 {% endfor %}
             </div>
         {% else %}
-            <p>Không tìm thấy bộ phim nào phù hợp.</p>
+            <p style="color: var(--text-secondary);">Không tìm thấy bộ phim nào phù hợp với từ khóa "{{ q }}".</p>
         {% endif %}
     {% endif %}
+
 {% endblock %}

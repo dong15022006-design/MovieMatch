@@ -1,3 +1,5 @@
+from email.mime import text
+from sqlalchemy import text
 from app.queries import GET_MOVIE, GET_SIMILAR_MOVIES, SEARCH_MOVIES, GET_USER_BY_USERNAME, CREATE_USER, GET_USER_BY_EMAIL, UPDATE_PASSWORD
 from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, Form
@@ -35,11 +37,23 @@ def require_login(request: Request):
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request, q: str = "", db: Session = Depends(get_db), user: dict = Depends(require_login)):
     movies = []
+    is_search = False
     if q:
         movies = db.execute(SEARCH_MOVIES, {"pattern": f"%{q}%", "limit": 50}).mappings().all()
-    # Biến user đã được lấy tự động từ require_login, không cần gọi get_current_user nữa
+        is_search = True
+    else:
+        # Nếu không tìm kiếm, lấy Top 10 phim hay nhất (rating > 4.0, nhiều lượt đánh giá)
+        top_movies_query = text("""
+            SELECT movie_id, title, genres, average_rating, rating_count
+            FROM movies
+            WHERE average_rating >= 4.2 AND rating_count > 100
+            ORDER BY rating_count DESC
+            LIMIT 10
+        """)
+        movies = db.execute(top_movies_query).mappings().all()
+        
     return templates.TemplateResponse(
-        "index.html", {"request": request, "movies": movies, "q": q, "user": user}
+        "index.html", {"request": request, "movies": movies, "q": q, "user": user, "is_search": is_search}
     )
 
 @app.get("/movie/{movie_id}", response_class=HTMLResponse)
