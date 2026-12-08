@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ - MovieMatch{% endblock %}
+
+{% block content %}
+    {% if not q %}
+        <div class="hero">
+            <h2>Chào mừng đến với MovieMatch</h2>
+            <p>Hãy nhập tên phim ở thanh tìm kiếm phía trên để nhận gợi ý.</p>
+        </div>
+    {% else %}
+        <h2>Kết quả tìm kiếm cho: "{{ q }}"</h2>
+        {% if movies %}
+            <div class="movie-grid">
+                {% for movie in movies %}
+                    <a href="/movie/{{ movie.movie_id }}" class="movie-card">
+                        <h3>{{ movie.title }}</h3>
+                        <p class="genres">{{ movie.genres }}</p>
+                        <div class="rating-info">
+                            <span>⭐ {{ "%.1f"|format(movie.average_rating) }}</span>
+                            <span>({{ movie.rating_count }} lượt)</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>Không tìm thấy bộ phim nào phù hợp.</p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

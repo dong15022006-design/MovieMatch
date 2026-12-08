@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Đăng nhập - MovieMatch{% endblock %}
+{% block body_class %}dark-auth-page{% endblock %}
+
+{% block content %}
+<div class="neu-wrapper">
+    <div class="neu-box">
+        <!-- Icon Logo Máy Quay -->
+        <div class="neu-logo">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4fd1c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="14" height="12" rx="2" ry="2"></rect>
+                <path d="M16 10l5-3v10l-5-3"></path>
+            </svg>
+        </div>
+        
+        <h2 class="neu-title">Xin chào!</h2>
+        <p class="neu-subtitle">Đăng nhập để khám phá MovieMatch</p>
+
+        {% if error %}
+            <div class="neu-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login" class="neu-form">
+            <div class="neu-input">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" name="username" placeholder="Tên đăng nhập" required>
+            </div>
+            
+            <div class="neu-input">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" name="password" placeholder="Mật khẩu" required>
+            </div>
+
+            <button type="submit" class="neu-btn">Đăng nhập</button>
+        </form>
+
+        <div class="neu-footer">
+            <a href="/forgot-password" style="display: block; margin-bottom: 15px; color: #718096; font-size: 13px; text-decoration: none;">Quên mật khẩu?</a>
+            <p>Bạn chưa có tài khoản?</p>
+            <a href="/register" class="neu-link">Đăng ký ngay</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

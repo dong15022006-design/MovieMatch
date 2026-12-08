@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MovieMatch{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <h1><a href="/">🎬 MovieMatch</a></h1>
+            
+            <form action="/" method="get" class="search-form" style="margin: 0; flex: 1; max-width: 400px;">
+                <input type="text" name="q" placeholder="Nhập tên phim..." value="{{ q|default('') }}" required>
+                <button type="submit">Tìm kiếm</button>
+            </form>
+            
+            <div class="auth-links">
+                {% if user %}
+                    <span>Chào, <b>{{ user.username }}</b>!</span>
+                    <a href="/logout" class="btn-auth">Đăng xuất</a>
+                {% else %}
+                    <a href="/login" class="btn-auth">Đăng nhập</a>
+                    <a href="/register" class="btn-auth btn-register">Đăng ký</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="container">
+        <p>Đồ án 4 - Hệ thống gợi ý phim MovieMatch</p>
+    </footer>
+</body>
+</html>
